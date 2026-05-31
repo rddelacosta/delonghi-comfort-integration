@@ -65,6 +65,17 @@
         }
       }
     },
+    "select": {
+      "device_mode": {
+        "name": "Device mode",
+        "state": {
+          "cooling": "Cooling",
+          "dehumidification": "Dehumidification",
+          "fan_only": "Fan Only",
+          "real_feel": "Real Feel"
+        }
+      }
+    },
     "sensor": {
       "room_temperature": {
         "name": "Room temperature"
@@ -112,11 +123,6 @@
       },
       "humidity_setpoint": {
         "name": "Humidity setpoint"
-      }
-    },
-    "select": {
-      "device_mode": {
-        "name": "Device mode"
       }
     },
     "switch": {
