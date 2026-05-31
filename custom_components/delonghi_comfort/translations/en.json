@@ -39,6 +39,32 @@
     "description": "Manage your De'Longhi comfort device."
   },
   "entity": {
+    "climate": {
+      "ac": {
+        "state": {
+          "off": "Off",
+          "cool": "Cool",
+          "dry": "Dry",
+          "fan_only": "Fan Only"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "None",
+              "real_feel": "Real Feel"
+            }
+          },
+          "fan_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "room_temperature": {
         "name": "Room temperature"
