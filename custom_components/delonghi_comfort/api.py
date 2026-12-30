@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 import urllib.parse
 from datetime import datetime
 from typing import Any
@@ -21,6 +22,16 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def extract_consent_signature(page: str) -> str:
+    """Return consentObj2Sig from the consent page, in single or double quotes."""
+    match = re.search(r"""\bconsentObj2Sig\s*=\s*(["'])(.+?)\1""", page)
+    if not match:
+        raise ValueError(
+            "no signature found on De'Longhi's consent page, its format may have changed"
+        )
+    return match.group(2).replace("\\/", "/")
 
 
 class DeLonghiAPI:
@@ -221,7 +232,7 @@ class DeLonghiAPI:
             ) as response:
                 consent_text = await response.text()
 
-            signature = consent_text.split("const consentObj2Sig = '")[1].split("';")[0]
+            signature = extract_consent_signature(consent_text)
 
             # Step 6: Authorization
             async with self.session.get(
